@@ -1,0 +1,60 @@
+{
+  "name": "instagram-reel-summarizer",
+  "version": "1.0.0",
+  "description": "Chrome extension that extracts, transcribes and summarizes Instagram reels using AI",
+  "main": "background.js",
+  "scripts": {
+    "start": "echo 'Load the extension in Chrome at chrome://extensions/'",
+    "build": "echo 'Building production version...' && npm run clean && npm run copy",
+    "clean": "rm -rf dist/",
+    "copy": "mkdir -p dist && cp -r *.js *.html *.css *.json icons dist/",
+    "test": "echo 'Testing extension functionality...'",
+    "lint": "eslint *.js",
+    "validate": "web-ext lint --source-dir=."
+  },
+  "keywords": [
+    "chrome-extension",
+    "instagram",
+    "ai",
+    "transcription",
+    "summarization",
+    "productivity",
+    "notion",
+    "openai",
+    "assemblyai"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/instagram-reel-summarizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/instagram-reel-summarizer/issues"
+  },
+  "homepage": "https://github.com/yourusername/instagram-reel-summarizer#readme",
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "web-ext": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "manifest": {
+    "version": "3",
+    "permissions": [
+      "storage",
+      "activeTab",
+      "scripting"
+    ],
+    "host_permissions": [
+      "https://www.instagram.com/*",
+      "https://api.assemblyai.com/*",
+      "https://api.openai.com/*",
+      "https://api.notion.com/*"
+    ]
+  }
+}

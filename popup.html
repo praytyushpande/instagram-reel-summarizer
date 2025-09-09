@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Reel Summarizer</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>📱 Reel Summarizer</h1>
+            </div>
+        </header>
+        
+        <main>
+            <!-- URL Input Section -->
+            <div class="input-section">
+                <label for="reel-url" class="input-label">Instagram Reel URL</label>
+                <div class="input-group">
+                    <input 
+                        type="url" 
+                        id="reel-url" 
+                        placeholder="https://www.instagram.com/reel/..."
+                        class="url-input"
+                    >
+                    <button id="paste-btn" class="paste-btn" title="Paste from clipboard">📋</button>
+                </div>
+                <button id="summarize-btn" class="primary-btn">
+                    <span class="btn-text">Summarize & Save</span>
+                    <span class="spinner" id="spinner">⟳</span>
+                </button>
+            </div>
+            
+            <!-- Status Section -->
+            <div id="status-section" class="status-section hidden">
+                <div class="status-message" id="status-message"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <!-- Summary Display Section -->
+            <div id="summary-section" class="summary-section hidden">
+                <h3 class="summary-title">Summary</h3>
+                <div class="summary-content">
+                    <h4 id="reel-title" class="reel-title"></h4>
+                    <ul id="summary-points" class="summary-points"></ul>
+                    <div class="summary-meta">
+                        <span class="timestamp" id="timestamp"></span>
+                        <a href="#" id="original-link" class="original-link" target="_blank">View Original</a>
+                    </div>
+                </div>
+                <div class="summary-actions">
+                    <button id="save-again-btn" class="secondary-btn">Save to Different Location</button>
+                    <button id="copy-summary-btn" class="secondary-btn">Copy Summary</button>
+                </div>
+            </div>
+            
+            <!-- Saved Reels Archive -->
+            <div class="archive-section">
+                <button id="view-archive-btn" class="archive-btn">
+                    📚 View Saved Reels (<span id="archive-count">0</span>)
+                </button>
+                <div id="archive-list" class="archive-list hidden">
+                    <div class="archive-header">
+                        <h4>Recent Summaries</h4>
+                        <button id="close-archive-btn" class="close-btn">✕</button>
+                    </div>
+                    <div id="archive-items" class="archive-items">
+                        <!-- Archive items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Settings -->
+        <footer>
+            <button id="settings-btn" class="settings-btn">⚙️ Settings</button>
+        </footer>
+        
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button id="close-settings-btn" class="close-btn">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label>Storage Method</label>
+                        <select id="storage-method">
+                            <option value="local">Local Storage</option>
+                            <option value="notion">Notion Database</option>
+                            <option value="markdown">Markdown File</option>
+                            <option value="apple-notes">Apple Notes</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>AI Service</label>
+                        <select id="ai-service">
+                            <option value="openai">OpenAI</option>
+                            <option value="warp">Warp AI</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Transcript Service</label>
+                        <select id="transcript-service">
+                            <option value="assemblyai">AssemblyAI</option>
+                            <option value="whisper">Whisper API</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
